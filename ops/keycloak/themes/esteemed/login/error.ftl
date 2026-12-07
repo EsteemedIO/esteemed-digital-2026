@@ -13,6 +13,13 @@
   <#assign returnUrl = url.loginRestartFlowUrl>
   <#assign retrySession = returnUrl?contains("tab_id=")>
   <#assign chooseEnvironment = !retrySession>
+<#elseif client?? && client.clientId == "esteemed-acquire-mcp-claude">
+  <#assign productName = "Esteemed Acquire">
+  <#assign returnUrl = "https://claude.ai/customize/connectors">
+</#if>
+<#assign returnLabel = "Return to " + productName>
+<#if client?? && client.clientId == "esteemed-acquire-mcp-claude">
+  <#assign returnLabel = "Return to Claude">
 </#if>
 <!DOCTYPE html>
 <html lang="en">
@@ -52,7 +59,7 @@
       <#else>
         <a class="social-button" href="${returnUrl}">
           <span></span>
-          <span><#if retrySession>Try sign-in again<#else>Return to ${productName}</#if></span>
+          <span><#if retrySession>Try sign-in again<#else>${returnLabel}</#if></span>
           <span></span>
         </a>
       </#if>
